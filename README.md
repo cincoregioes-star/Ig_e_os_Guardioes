@@ -14,7 +14,7 @@ Criado por Prof. Carlos Tavares.
 | Giro | seta para baixo | GIRO |
 | Pausar | P | botão no alto |
 
-- 3 fases: praia das falésias, mangue do entardecer e caverna da cachoeira
+- 8 fases na Missão da Semente-Mãe: praia das falésias, mangue, caverna da cachoeira, dunas, lagoa, carnaubal em chamas, serra da lua e fábrica de fumaça
 - Torre obrigatória com sementes, moedas e pergunta no alto
 - Loopings, espirais, cavernas com perguntas, chefes e corrida no túnel
 
