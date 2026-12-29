@@ -52,7 +52,7 @@ canvas{display:block}
 </style></head><body>
 <div id="wrap"><canvas id="c"></canvas></div>
 <button class="btn" id="l" aria-label="Esquerda">◀</button><button class="btn" id="r" aria-label="Direita">▶</button><button class="btn" id="j">PULAR</button><button class="btn" id="g">GOLPE</button><button class="btn" id="s">GIRO</button>
-<div id="tela" class="abre"><span id="versao">versão 29/12 · urro 2</span><h1 id="tit"><span class="ig">Ig</span><span>e os</span><span>Guardiões</span></h1><div id="brilhos"></div><p id="txt">Junte os anéis e chegue à placa. No celular, jogue deitado.<br>Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><button id="ok">Jogar</button><button id="inicio" type="button">Início</button><button id="bcomo" type="button">Como jogar</button><button id="bprof" type="button">👩‍🏫 Professor</button><button id="tb">Testar fase bônus</button><button id="t2">Testar caverna</button><button id="t3">Testar mangue</button><button id="te">Testar especial</button></div>
+<div id="tela" class="abre"><span id="versao">versão 29/12 · alturas 1-8</span><h1 id="tit"><span class="ig">Ig</span><span>e os</span><span>Guardiões</span></h1><div id="brilhos"></div><p id="txt">Junte os anéis e chegue à placa. No celular, jogue deitado.<br>Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><button id="ok">Jogar</button><button id="inicio" type="button">Início</button><button id="bcomo" type="button">Como jogar</button><button id="bprof" type="button">👩‍🏫 Professor</button><button id="tb">Testar fase bônus</button><button id="t2">Testar caverna</button><button id="t3">Testar mangue</button><button id="te">Testar especial</button></div>
 <div id="como" class="painel"></div><div id="prof" class="painel"></div>
 <div id="escolha"><h2>Quem vai jogar?</h2><div class="fila" id="fjog"></div><h2>Quem acompanha?</h2><div class="fila" id="facomp"></div><p id="ajuda">Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><div class="fila" id="fcont" style="display:none"><button id="continuar" type="button"></button></div><div class="fila"><input id="apelido" maxlength="12" placeholder="Apelido (opcional)" autocomplete="off" aria-label="Apelido"><button id="voltar" type="button">Voltar</button><button id="comecar" type="button">Começar</button><button id="qliga" type="button"></button></div></div>
 <div id="somcx"><button id="pausa" type="button" aria-label="Pausar">⏸</button><button id="telacheia" type="button" aria-label="Tela cheia">⛶</button><button id="somb" type="button">🔊 Som ligado</button><input id="vol" type="range" min="0" max="100" aria-label="Volume"></div>
@@ -206,6 +206,18 @@ function desenhaObs(){if(!ATO||sala)return;
   else if(q.tipo==='prensa')poe_('prensa',u,q.y+6,0,190)}
  if(prancha>0)poe_('prancha',p.x-cam,p.y+14,110)}
 /* ===== percursos proprios das fases 4 a 8: cada uma montada com trechos diferentes ===== */
+/* fases 1 a 3: rampas longas e dois loopings com moedas, como nas fases novas */
+const carregaBase_=carregaFase;carregaFase=function(f){carregaBase_(f);alturas()};
+function alturas(){const ini=TORRE?TORRE.G+300:900,feitos=[];
+ const cabe=v=>v>ini&&livreEm(v)&&!ALTOS.some(([a,b])=>v>a-80&&v<b+80)&&!FITAS.some(q=>v>q.a-80&&v<q.b+80)&&!LOOPS.some(([u])=>Math.abs(u-v)<380)&&!TRECHOS.some(([a,b])=>v>a-60&&v<b+60);
+ const acha=alvo=>{for(let k=0;k<=12000;k+=20)for(const v of[alvo-k,alvo+k])if(cabe(v)&&!feitos.some(o=>Math.abs(o-v)<900))return v};
+ const fim_=Math.min(FINAL.x-1000,chefe?chefe.x0-800:1e9);
+ for(const[alvo,tp]of[[fim_,'duplo'],[ini+(fim_-ini)*.45,'montanha']]){const s=acha(alvo);if(s===undefined)continue;feitos.push(s);const L=tp==='duplo'?2100:3800;limpa(s);estica(s,L);
+  const aneis=(a,y,q,d=60)=>{for(let i=0;i<q;i++)cajus.push({x:s+a+i*d,y,v:1})};
+  if(tp==='duplo'){LAT.push([s+150,1]);loopAlto(s+650,CHAO);loopAlto(s+1350,CHAO);for(const y of[CHAO-40,CHAO-100])aneis(820,y,8,48);aneis(200,CHAO-40,6,50);aneis(1520,CHAO-40,10,50)}
+  else{LAT.push([s+80,1]);for(const[a,b,h]of[[200,2100,430],[2250,3650,330]]){const q={a:s+a,b:s+b,y0:CHAO,y1:CHAO,amp:h,arco:true};FITAS.push(q);for(let u=q.a+90;u<q.b-60;u+=75)cajus.push({x:u,y:fy(q,u)-40,v:1})}cestas.push({x:s+1150,y:CHAO-500,tipo:'vida',v:1})}
+  flags.push(s+30)}
+ flags.sort((a,b)=>a-b);volta()}
 const PLANO={
 4:'ini rampas perigo:prancha loop inim perigo:areia montanha buraco degraus cav rampas perigo:areia alta perigo:prancha loop perigo:areia inim ceu cav rampas perigo:areia pocos montanha perigo:prancha perigo:areia duplo fim',
 5:'ini inim jangada buraco jangada degraus alta moveis cav pocos jangada inim montanha moveis jangada espinhos ceu jangada caem cav moveis pocos alta jangada degraus inim jangada moveis duplo fim',
