@@ -51,7 +51,7 @@ canvas{display:block}
 </style></head><body>
 <div id="wrap"><canvas id="c"></canvas></div>
 <button class="btn" id="l" aria-label="Esquerda">◀</button><button class="btn" id="r" aria-label="Direita">▶</button><button class="btn" id="j">PULAR</button><button class="btn" id="g">GOLPE</button><button class="btn" id="s">GIRO</button>
-<div id="tela" class="abre"><span id="versao">versão 23/12 · espiral</span><h1 id="tit"><span class="ig">Ig</span><span>e os</span><span>Guardiões</span></h1><div id="brilhos"></div><p id="txt">Junte os anéis e chegue à placa. No celular, jogue deitado.<br>Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><button id="ok">Jogar</button><button id="inicio" type="button">Início</button><button id="bcomo" type="button">Como jogar</button><button id="bprof" type="button">👩‍🏫 Professor</button><button id="tb">Testar fase bônus</button><button id="t2">Testar caverna</button><button id="t3">Testar mangue</button><button id="te">Testar especial</button></div>
+<div id="tela" class="abre"><span id="versao">versão 29/12 · uma corrida</span><h1 id="tit"><span class="ig">Ig</span><span>e os</span><span>Guardiões</span></h1><div id="brilhos"></div><p id="txt">Junte os anéis e chegue à placa. No celular, jogue deitado.<br>Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><button id="ok">Jogar</button><button id="inicio" type="button">Início</button><button id="bcomo" type="button">Como jogar</button><button id="bprof" type="button">👩‍🏫 Professor</button><button id="tb">Testar fase bônus</button><button id="t2">Testar caverna</button><button id="t3">Testar mangue</button><button id="te">Testar especial</button></div>
 <div id="como" class="painel"></div><div id="prof" class="painel"></div>
 <div id="escolha"><h2>Quem vai jogar?</h2><div class="fila" id="fjog"></div><h2>Quem acompanha?</h2><div class="fila" id="facomp"></div><p id="ajuda">Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><div class="fila" id="fcont" style="display:none"><button id="continuar" type="button"></button></div><div class="fila"><input id="apelido" maxlength="12" placeholder="Apelido (opcional)" autocomplete="off" aria-label="Apelido"><button id="voltar" type="button">Voltar</button><button id="comecar" type="button">Começar</button><button id="qliga" type="button"></button></div></div>
 <div id="somcx"><button id="pausa" type="button" aria-label="Pausar">⏸</button><button id="telacheia" type="button" aria-label="Tela cheia">⛶</button><button id="somb" type="button">🔊 Som ligado</button><input id="vol" type="range" min="0" max="100" aria-label="Volume"></div>
@@ -280,7 +280,7 @@ function registra(){if(!APELIDO||!pontos)return;const l=ranking(),v=l.find(q=>q[
 const topo=n_=>ranking().slice(0,n_).map((q,i)=>(i+1)+'º '+q[0]+': '+q[1]).join('\n');
 const novoEl=(tag,txt_,pai,cls)=>{const e=document.createElement(tag);if(txt_!==null)e.textContent=txt_;if(cls)e.className=cls;if(tag==='button')e.type='button';pai.append(e);return e};
 function abreComo(){const f=document.getElementById('como');f.textContent='';novoEl('h2','Como jogar',f);
- for(const[n_,s_]of[[null,'Celular deitado: ◀ ▶ andam, PULAR (2 vezes no ar; segure o 2º para voar com o acompanhante), GOLPE ataca.'],[null,'GIRO: parado, segure e toque em PULAR para carregar; solte para disparar. No teclado: setas, espaço, X, ↓ e P.'],['caju','Junte anéis. Se levar um golpe, eles se espalham. A cada 100, ganha uma vida.'],['mola','Molas e impulsos lançam para o alto e para a frente.'],['cesta','Cestas dão vida, invencibilidade ou velocidade. Cocos dão escudo.'],['flag','A bandeira salva o ponto. Com 50 anéis, aparece a semente dourada: pule nela para apostar corrida no túnel.'],['semente','Cada ilha tem 3 cavernas. Pule na resposta certa para ganhar passe livre. A última fica depois do chefe.'],['siri1','Pule em cima dos inimigos para libertar os animais.']]){
+ for(const[n_,s_]of[[null,'Celular deitado: ◀ ▶ andam, PULAR (2 vezes no ar; segure o 2º para voar com o acompanhante), GOLPE ataca.'],[null,'GIRO: parado, segure e toque em PULAR para carregar; solte para disparar. No teclado: setas, espaço, X, ↓ e P.'],['caju','Junte anéis. Se levar um golpe, eles se espalham. A cada 100, ganha uma vida.'],['mola','Molas e impulsos lançam para o alto e para a frente.'],['cesta','Cestas dão vida, invencibilidade ou velocidade. Cocos dão escudo.'],['flag','A bandeira salva o ponto. Nas fases 1 e 2, com 50 anéis, aparece a semente dourada: pule nela para apostar corrida no túnel. A fase 3 termina com a corrida.'],['semente','Cada ilha tem 3 cavernas. Pule na resposta certa para ganhar passe livre. A última fica depois do chefe.'],['siri1','Pule em cima dos inimigos para libertar os animais.']]){
   const d_=novoEl('div',null,f,'dica');if(n_){const i=novoEl('img',null,d_);i.src=A[n_].src;i.alt=''}novoEl('span',s_,d_)}
  novoEl('button','Voltar',f).onclick=()=>f.style.display='none';f.style.display='flex'}
 function abreProf(){const f=document.getElementById('prof');f.textContent='';novoEl('h2','Área do professor',f);
@@ -311,7 +311,7 @@ function andaLivres(){for(const q of livres){q.t-=1/60;const idade=3.2-q.t;
 /* ===== trechos em andares: paredao com mola, elevador e escadaria ===== */
 function paredao(a,b,y){if(b<cam-20||a>cam+W+20)return;const u=a-cam,lg=b-a,im=I.chao3,L=A.chao3.w,fim_=H+camy+12;
  x.save();x.beginPath();x.roundRect(u-3,y-22,lg+6,fim_-y+22,[18,18,0,0]);x.clip();
- for(let v=y+62;v<fim_;v+=84)for(let q=u-((a*.37)%L);q<u+lg;q+=L)x.drawImage(im,0,im.height*.42,im.width,im.height*.52,q,v,L+1,86);
+ for(let v=y+62,i=0;v<fim_;v+=84,i++)for(let q=u-((a*.37)%L)-(i%2)*L/2;q<u+lg;q+=L){x.save();x.translate(q,v+(i%2?0:86));x.scale(1,i%2?1:-1);x.drawImage(im,0,im.height*.42,im.width,im.height*.52,0,0,L+1,86);x.restore()}
  for(let q=u;q<u+lg;q+=L)img('chao3',q,y-14,L+1,140);
  for(const[de,ate]of[[u-3,u+22],[u+lg+3,u+lg-22]]){const gd=x.createLinearGradient(de,0,ate,0);gd.addColorStop(0,'#05020acc');gd.addColorStop(1,'#05020a00');x.fillStyle=gd;x.fillRect(Math.min(de,ate),y+8,25,fim_-y)}
  x.restore()}
@@ -368,7 +368,7 @@ function trecho(tp,s,f){const X=v=>s+v,alto=(a,b,h)=>ALTOS.push([X(a),X(b),h]);
   esp(990,1110);mola(1220,0,1450);
   alto(1300,1540,330);cesta(1430,CHAO-330,'vida');aneis(1330,30,2);
   alto(1540,1700,220);alto(1700,1850,110);aneis(1580,170,2);aneis(1740,280,2);voa(1800,200)}}
-function andares(f){const plano={1:[[1200,'mola'],[2600,'pista'],[4000,'escada'],[6800,'pista'],[8000,'elevador']],3:[[900,'elevador'],[2200,'pista'],[3600,'mola'],[5000,'pista'],[6500,'escada']],2:[[1100,'escada'],[2300,'pista'],[3500,'elevador'],[4900,'pista'],[6200,'mola']]}[f];
+function andares(f){const plano={1:[[1200,'mola'],[2600,'pista'],[4000,'escada'],[8000,'elevador']],3:[[900,'elevador'],[2200,'pista'],[3600,'mola'],[6500,'escada']],2:[[1100,'escada'],[2300,'pista'],[3500,'elevador'],[6200,'mola']]}[f];
  const pontos_=[];for(const[alvo,tp]of plano)busca:for(const folga of[500,200,60])for(let k_=0;k_<=6000;k_+=20){const s=[alvo+k_,alvo-k_].find(v=>livreEm(v)&&pontos_.every(([o])=>Math.abs(o-v)>folga));if(s!==undefined){pontos_.push([s,tp]);break busca}}
  /* do fim para o comeco, para um trecho nao deslocar o ponto do outro */
  for(const[s,tp]of pontos_.sort((a,b)=>b[0]-a[0])){limpa(s);estica(s,TAM[tp]);trecho(tp,s,f)}
@@ -709,7 +709,7 @@ function passo(d){t+=d;aviso.t-=d;p.estrela-=d;p.veloz-=d;recarga-=d;golpe-=d;p.
  for(const q of soltos){q.t-=d;q.vy+=1400*d;q.x+=q.vx*d;const a=q.y;q.y+=q.vy*d;const c2=chaoY(q.x);if(c2!==null&&q.vy>0&&a<=c2-14&&q.y>c2-14){q.y=c2-14;q.vy*=-.6;q.vx*=.8}
   if(q.t<3.4&&Math.abs(q.x-p.x)<40&&q.y>p.y-115&&q.y<p.y+15){q.t=0;n++;som('caju')}}
  soltos=soltos.filter(q=>q.t>0&&q.y<H+60);
- for(const f of flags)if(p.x>f&&ponto<f){ponto=f;som('salvamento');salva();if(n>=50&&!tunelUsado&&!sala){ESTRELA={x:f+90,y:CHAO-205};avisa('50 anéis! Pule na semente dourada')}else avisa('Ponto salvo!')}
+ for(const f of flags)if(p.x>f&&ponto<f){ponto=f;som('salvamento');salva();if(n>=50&&!tunelUsado&&!sala&&fase!==2){ESTRELA={x:f+90,y:CHAO-205};avisa('50 anéis! Pule na semente dourada')}else avisa('Ponto salvo!')}
  if(ESTRELA&&Math.abs(p.x-ESTRELA.x)<45&&Math.abs(p.y-55-ESTRELA.y)<55){ESTRELA=null;tunelUsado=true;guarda={p,ta,trilha,cam,camy,fase,escudo,golpe,soltos,pedras,cartaz:0};iniciaEspecial();som('semente');musica(2);return}
  perigos(d);if(!jogando)return;
  for(const e of inimigos){
