@@ -15,6 +15,7 @@ Criado por Prof. Carlos Tavares.
 | Pausar | P | botão no alto |
 
 - 8 fases na Missão da Semente-Mãe: praia das falésias, mangue, caverna da cachoeira, dunas, lagoa, carnaubal em chamas, serra da lua e fábrica de fumaça
+- Cada fase tem uma mecânica própria: velocidade (praia), lama (mangue), tubos (caverna), vento (dunas), gêiseres e vitórias-régias (lagoa), fuga do fogo (carnaubal), pouca gravidade e cogumelos (serra) e esteiras (fábrica)
 - Torre obrigatória com sementes, moedas e pergunta no alto
 - Loopings, espirais, cavernas com perguntas, chefes e corrida no túnel
 
