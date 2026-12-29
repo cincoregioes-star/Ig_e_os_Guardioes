@@ -52,7 +52,7 @@ canvas{display:block}
 </style></head><body>
 <div id="wrap"><canvas id="c"></canvas></div>
 <button class="btn" id="l" aria-label="Esquerda">◀</button><button class="btn" id="r" aria-label="Direita">▶</button><button class="btn" id="j">PULAR</button><button class="btn" id="g">GOLPE</button><button class="btn" id="s">GIRO</button>
-<div id="tela" class="abre"><span id="versao">versão 29/12 · percursos</span><h1 id="tit"><span class="ig">Ig</span><span>e os</span><span>Guardiões</span></h1><div id="brilhos"></div><p id="txt">Junte os anéis e chegue à placa. No celular, jogue deitado.<br>Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><button id="ok">Jogar</button><button id="inicio" type="button">Início</button><button id="bcomo" type="button">Como jogar</button><button id="bprof" type="button">👩‍🏫 Professor</button><button id="tb">Testar fase bônus</button><button id="t2">Testar caverna</button><button id="t3">Testar mangue</button><button id="te">Testar especial</button></div>
+<div id="tela" class="abre"><span id="versao">versão 29/12 · giro e alturas</span><h1 id="tit"><span class="ig">Ig</span><span>e os</span><span>Guardiões</span></h1><div id="brilhos"></div><p id="txt">Junte os anéis e chegue à placa. No celular, jogue deitado.<br>Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><button id="ok">Jogar</button><button id="inicio" type="button">Início</button><button id="bcomo" type="button">Como jogar</button><button id="bprof" type="button">👩‍🏫 Professor</button><button id="tb">Testar fase bônus</button><button id="t2">Testar caverna</button><button id="t3">Testar mangue</button><button id="te">Testar especial</button></div>
 <div id="como" class="painel"></div><div id="prof" class="painel"></div>
 <div id="escolha"><h2>Quem vai jogar?</h2><div class="fila" id="fjog"></div><h2>Quem acompanha?</h2><div class="fila" id="facomp"></div><p id="ajuda">Computador: setas, espaço (2x no ar; segure o 2º pulo para voar), X golpe, ↓ giro, P pausa.</p><div class="fila" id="fcont" style="display:none"><button id="continuar" type="button"></button></div><div class="fila"><input id="apelido" maxlength="12" placeholder="Apelido (opcional)" autocomplete="off" aria-label="Apelido"><button id="voltar" type="button">Voltar</button><button id="comecar" type="button">Começar</button><button id="qliga" type="button"></button></div></div>
 <div id="somcx"><button id="pausa" type="button" aria-label="Pausar">⏸</button><button id="telacheia" type="button" aria-label="Tela cheia">⛶</button><button id="somb" type="button">🔊 Som ligado</button><input id="vol" type="range" min="0" max="100" aria-label="Volume"></div>
@@ -206,11 +206,11 @@ function desenhaObs(){if(!ATO||sala)return;
  if(prancha>0)poe_('prancha',p.x-cam,p.y+14,110)}
 /* ===== percursos proprios das fases 4 a 8: cada uma montada com trechos diferentes ===== */
 const PLANO={
-4:'ini rampas perigo:prancha loop inim perigo:areia buraco degraus cav rampas perigo:prancha loop perigo:areia inim ceu cav rampas perigo:areia pocos perigo:prancha loop fim',
-5:'ini inim jangada buraco jangada degraus moveis cav pocos jangada inim moveis ceu jangada caem cav moveis pocos jangada degraus inim moveis fim',
-6:'ini inim perigo:fogo planalto caem perigo:fogo espinhos cav planalto perigo:fogo caem inim perigo:fogo ceu cav espinhos planalto perigo:fogo caem pocos perigo:fogo fim',
-7:'ini degraus perigo:pedra planalto moveis perigo:pedra degraus cav planalto caem perigo:pedra inim degraus ceu cav moveis perigo:pedra planalto pocos perigo:pedra degraus fim',
-8:'ini inim perigo:vapor perigo:prensa moveis espinhos perigo:vapor cav perigo:prensa planalto perigo:vapor moveis perigo:prensa caem cav perigo:vapor espinhos perigo:prensa moveis inim perigo:vapor perigo:prensa fim'};
+4:'ini rampas perigo:prancha loop inim perigo:areia montanha buraco degraus cav rampas perigo:areia alta perigo:prancha loop perigo:areia inim ceu cav rampas perigo:areia pocos montanha perigo:prancha perigo:areia duplo fim',
+5:'ini inim jangada buraco jangada degraus alta moveis cav pocos jangada inim montanha moveis jangada espinhos ceu jangada caem cav moveis pocos alta jangada degraus inim jangada moveis duplo fim',
+6:'ini inim perigo:fogo planalto perigo:fogo caem montanha perigo:fogo espinhos cav planalto perigo:fogo alta perigo:fogo caem inim perigo:fogo ceu cav espinhos perigo:fogo montanha planalto perigo:fogo caem pocos perigo:fogo duplo fim',
+7:'ini degraus perigo:pedra planalto montanha perigo:pedra moveis perigo:pedra degraus cav planalto perigo:pedra alta caem perigo:pedra inim degraus ceu cav moveis perigo:pedra montanha planalto perigo:pedra pocos perigo:pedra degraus duplo fim',
+8:'ini inim perigo:vapor perigo:prensa montanha moveis espinhos perigo:vapor perigo:prensa cav perigo:prensa planalto perigo:vapor alta moveis perigo:prensa perigo:vapor caem cav perigo:vapor espinhos perigo:prensa montanha inim perigo:vapor perigo:prensa duplo fim'};
 function percurso(a){
  TORRE=null;solo=[];morros=[];espinhos=[];blocos=[];MOVEIS=[];molas=[];flags=[];CAEM=[];LAT=[];cocos=[];cajus=[];cestas=[];inimigos=[];ALTOS=[];TRECHOS=[];LOOPS=[];FITAS=[];ROLOS=[];CORTINAS=[];ESTAL=[];PONTES=[];GANG=[];PREDIOS=[];tiros=[];soltos=[];pedras=[];LX=LX2=-9999;CAVS=[];OBS=[];VAOS=[];prancha=0;
  let X=-200,ini=-200,ni=0,nc=0,desde=0,obs_=0;
@@ -235,6 +235,9 @@ function percurso(a){
   ceu(){molas.push([X+200,CHAO,1450]);for(let i=0;i<4;i++)blocos.push([X+320+i*200,0]);aneis(X+360,-40,11);cestas.push({x:X+1080,y:0,tipo:'vida',v:1});siri(X+500,300);X+=1200},
   espinhos(){espinhos.push(X+300,X+760);arco(X+200,200,CHAO-70,110);arco(X+660,200,CHAO-70,110);blocos.push([X+420,CHAO-200]);aneis(X+470,CHAO-255,3);X+=1100},
   perigo(tipo){const c=X+330;OBS.push({tipo,x:c,off:obs_++*.9,t:null,y:-80,vy:0,usada:false,ult:-9});aneis(c-140,CHAO-150,5);X+=660},
+  alta(){const s0=X;pista(u=>s0+u,1);for(const[u,y,q_]of[[420,CHAO-290,8],[2350,CHAO-380,8],[3870,CHAO-290,6]])aneis(s0+u,y,q_,55);X+=4700},
+  montanha(){const morro=(a_,b_,h)=>{const f={a:a_,b:b_,y0:CHAO,y1:CHAO,amp:h,arco:true};FITAS.push(f);for(let u=a_+90;u<b_-60;u+=75)cajus.push({x:u,y:fy(f,u)-40,v:1})};LAT.push([X+80,1]);morro(X+200,X+2100,430);morro(X+2250,X+3650,330);aneis(X+950,CHAO-60,7);cestas.push({x:X+1150,y:CHAO-500,tipo:'vida',v:1});X+=3800},
+  duplo(){LAT.push([X+150,1]);loopAlto(X+650,CHAO);loopAlto(X+1350,CHAO);for(const y of[CHAO-40,CHAO-100])aneis(X+820,y,8,48);aneis(X+200,CHAO-40,6,50);aneis(X+1520,CHAO-40,10,50);aneis(X+1560,CHAO-100,8,50);X+=2100},
   cav(){flags.push(X+60);X+=420;CAVS.push({x:X,ok:false,num:++nc});X+=420;desde=0},
   fim(){flags.push(X+60);X+=300;const x0=X+760;aneis(X+150,390,5);X=x0;FINAL={x:x0+1050};chefe.x0=chefe.x=x0;X+=1550;solo.push([ini,X]);FIM=FINAL.x-260}};
  for(const item of PLANO[a].split(' ')){const[nome,arg]=item.split(':');M[nome](arg);if(nome!=='fim'&&nome!=='cav'&&++desde>=3)band()}
@@ -733,14 +736,14 @@ function passo(d){t+=d;aviso.t-=d;p.estrela-=d;p.veloz-=d;recarga-=d;golpe-=d;p.
  if(p.loop!==null){passoLoop(d);return}
  const va=Math.abs(p.vx),x0=p.x,turbo=p.veloz>0?1.4:1;
  if(p.chao)p.lanca=false;
- if(tecla.s&&p.chao&&va<60&&p.dano<=0){if(!p.carga){somGiro(0);p.carga=.01}if(buf>0){buf=0;p.carga=Math.min(1,p.carga+.34);somGiro(p.carga)}p.carga=Math.min(1,p.carga+d/.6);p.vx=0}
- else if(p.carga>0){if(!tecla.s){p.vx=p.f*(850+350*p.carga);p.rola=2.2;somDisparo()}p.carga=0}
+ if(tecla.s&&p.chao&&va<60&&p.dano<=0){if(!p.carga){somGiro(0);p.carga=.01}if(buf>0){buf=0;p.carga=Math.min(1,p.carga+.5);somGiro(p.carga)}p.carga=Math.min(1,p.carga+d/.3);p.vx=0}
+ else if(p.carga>0){if(!tecla.s){p.vx=p.f*(1350+550*p.carga);p.rola=3.2;somDisparo()}p.carga=0}
  else if(tecla.s&&p.chao&&va>200&&p.rola<=0)p.rola=1.4,somGiro(.6);
  p.rola-=d;if(Math.abs(p.vx)<120)p.rola=0;
  const dir=p.dano>0||p.carga>0||p.rola>0?0:tecla.r-tecla.l;
- if(dir){p.vx+=dir*(p.vx*dir<0?2000:800*turbo)*d;p.f=dir}else{const a=(p.lanca?60:p.rola>0?170:1400)*d;p.vx=Math.abs(p.vx)<=a?0:p.vx-Math.sign(p.vx)*a}
+ if(dir){p.vx+=dir*(p.vx*dir<0?2000:800*turbo)*d;p.f=dir}else{const a=(p.lanca?60:p.rola>0?90:1400)*d;p.vx=Math.abs(p.vx)<=a?0:p.vx-Math.sign(p.vx)*a}
  const gm=chaoY(p.x-6),gM=chaoY(p.x+6),m=p.chao&&gm!==null&&gM!==null&&Math.abs(gM-gm)<14&&Math.abs(p.y-chaoY(p.x))<8?(gM-gm)/12:0;
- p.vx+=m*1500*d;const teto=p.rola>0?1200:(m*p.vx>0?580:Math.max(430,va-(p.lanca?60:250)*d))*turbo;p.vx=Math.max(-teto,Math.min(teto,p.vx));
+ p.vx+=m*1500*d;const teto=p.rola>0?1900:(m*p.vx>0?580:Math.max(430,va-(p.lanca?60:250)*d))*turbo;p.vx=Math.max(-teto,Math.min(teto,p.vx));
  p.coy=p.chao?.1:p.coy-d;buf-=d;if(p.chao){p.duplo=true;combo=0;}
   if(!tecla.j||p.chao)p.preso=false;if(p.preso)p.seg+=d;
  p.voando=!!p.preso&&p.seg>.3&&p.seg<1.2&&p.dano<=0;if(p.voando)p.vy=-190-2200*d;
@@ -803,7 +806,7 @@ function passo(d){t+=d;aviso.t-=d;p.estrela-=d;p.veloz-=d;recarga-=d;golpe-=d;p.
  if(p.lift){p.y-=p.lift;pega();p.y+=p.lift}else pega();
  if(p.chao){p.pulo=false;p.ar=0}else p.ar+=d;
  segue(d);if(p.voando)ta={...ta,fora:false,x:p.x,y:p.y-88,chao:false,pulo:true,ar:ta.ar+d};const vy_=p.y-camy,alto_=p.chao&&LOOPS.some(([L,ly])=>Math.abs(p.x-L)<420&&Math.abs(p.y-ly)<8),quer=alto_?p.y-400:p.chao?p.y-260:vy_<170?p.y-170:vy_>440?p.y-440:camy;camy+=(Math.min(0,quer)-camy)*Math.min(1,7*d);
- cam+=((ZONA?ZONA.base:chefe&&chefe.ativo&&chefe.hp>0?chefe.x0-760:Math.max(0,Math.min(FIM-600,p.x-360+p.vx*.25)))-cam)*Math.min(1,6*d);
+ cam+=((ZONA?ZONA.base:chefe&&chefe.ativo&&chefe.hp>0?chefe.x0-760:Math.max(0,Math.min(FIM-600,p.x-360+p.vx*(p.rola>0?.2:.25))))-cam)*Math.min(1,(p.rola>0?11:6)*d);
 }
 function contagem(base,linhas,fim_txt){const el=document.getElementById('txt'),total=linhas.reduce((a,l)=>a+l[1],0);let v=0;clearInterval(cont);
  const escreve=()=>{let r=v;el.textContent=linhas.map(([nome,q])=>{const m=Math.min(q,r);r-=m;return nome+': +'+m}).join('\n')+'\nTotal: '+(base+v)+'\n'+fim_txt};
@@ -869,7 +872,7 @@ function desenha(){x.setTransform(k,0,0,k,0,0);x.fillStyle='#14418f';x.fillRect(
  const faixa=(a,b,y)=>{if(b<cam||a>cam+W)return;x.save();x.beginPath();x.rect(a-cam,y-20,b-a,260);x.clip();for(let q=a;q<b;q+=A[ch].w)img(ch,q-cam,y-14,A[ch].w+1,H-y+40);x.restore()};
  if(fase===1&&!sala)for(const [a,b] of PONTES)queda_dagua((a+b)/2-cam);
  for(const [a,b] of solo){let i=a;for(const [m,q] of morros)if(m>a&&m<b){faixa(i,m+4,CHAO);i=m+R.w*2+q-4}faixa(i,b,CHAO)}
- for(const [m,q] of morros){faixa(m+R.w-3,m+R.w+q+3,CHAO-SUB);const y=CHAO-R.base-4;img('rampa',m-cam,y,R.w+2);x.save();x.translate(m+R.w*2+q-cam,y);x.scale(-1,1);img('rampa',0,0,R.w+2);x.restore()}
+ for(const [m,q] of morros){faixa(m+R.w-3,m+R.w+q+3,CHAO-SUB);if(ATO&&!sala){const L_=A.chao3.w,im=I.chao3;for(let u=m;u<m+R.w*2+q;u+=6){if(u-cam<-8||u-cam>W+8)continue;const y_=chaoY(u+3)??CHAO,o=((u%L_)+L_)%L_;x.drawImage(im,o/L_*im.width,0,Math.min(6,L_-o)/L_*im.width,im.height,u-cam,y_-14,7,H-y_+40)}continue}const y=CHAO-R.base-4;img('rampa',m-cam,y,R.w+2);x.save();x.translate(m+R.w*2+q-cam,y);x.scale(-1,1);img('rampa',0,0,R.w+2);x.restore()}
  if(!sala)for(const[a,b,h]of ALTOS)paredao(a,b,CHAO-h);
  for(const L of[LX,LX2])img('loop',L-A.loop.cx-cam,CHAO+10-A.loop.base);
  const boca=(n_,bx,esc,rot_)=>{const a_=A[n_],w=a_.w*esc,h=a_.h*esc,u=bx-cam-w/2;if(u>W||u+w<0)return;img(n_,u,CHAO+8-h,w,h);if(rot_)escreve(rot_,bx-cam,CHAO+2-h-6,320,'bold 17px system-ui',20)};
